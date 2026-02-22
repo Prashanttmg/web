@@ -1,0 +1,26 @@
+<store>
+<product productId="1">
+<productName>LV overcoat</productName>
+<brand>LV</brand>
+<category>clothing</category>
+<price>4445</price>
+<quantity>1</quantiy>
+<discount>200</discount>
+</product>
+<product productId="2">
+<productName>LV jacket</productName>
+<brand>LV</brand>
+<category>clothing</category>
+<price>2225</price>
+<quantity>1</quantiy>
+<discount>155</discount>
+</product><product productId="3">
+<productName>LV shoes</productName>
+<brand>LV</brand>
+<category>clothing</category>
+<price>8899</price>
+<quantity>1</quantiy>
+<discount>400</discount>
+</product>
+</store>
+

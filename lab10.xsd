@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+<xs:element name="library">
+  <xs:complexType>
+    <xs:sequence>
+      <xs:element name="book" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="title">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:minLength value="3"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:element>
+            <xs:element name="author">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:minLength value="3"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:element>
+            <xs:element name="genre">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="Fiction"/>
+                  <xs:enumeration value="Non-Fiction"/>
+                  <xs:enumeration value="Science"/>
+                  <xs:enumeration value="History"/>
+                  <xs:enumeration value="Technology"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:element>
+            <xs:element name="publicationYear">
+              <xs:simpleType>
+                <xs:restriction base="xs:integer">
+                  <xs:totalDigits value="4"/>
+                  <xs:minInclusive value="1000"/>
+                  <xs:maxInclusive value="9999"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:element>
+            <xs:element name="summary" minOccurs="0" type="xs:string"/>
+            <xs:element name="keywords" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="keyword" maxOccurs="unbounded">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:minLength value="1"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="language" minOccurs="0">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="English"/>
+                  <xs:enumeration value="French"/>
+                  <xs:enumeration value="Spanish"/>
+                  <xs:enumeration value="German"/>
+                  <xs:enumeration value="Others"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:element>
+            <xs:element name="edition" minOccurs="0">
+              <xs:simpleType>
+                <xs:restriction base="xs:integer">
+                  <xs:minExclusive value="0"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:element>
+            <xs:element name="availableCopies" minOccurs="0">
+              <xs:simpleType>
+                <xs:restriction base="xs:integer">
+                  <xs:minInclusive value="0"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:element>
+            <xs:element name="borrowedHistory" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="borrow" maxOccurs="unbounded">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="studentID" type="xs:string"/>
+                        <xs:element name="borrowDate">
+                          <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                              <xs:pattern value="\d{4}-\d{2}-\d{2}"/>
+                            </xs:restriction>
+                          </xs:simpleType>
+                        </xs:element>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="reservedBy" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="studentID" type="xs:string" maxOccurs="unbounded"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="waitlist" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="studentID" type="xs:string" maxOccurs="unbounded"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+          <xs:attribute name="bookID" use="required" type="xs:string"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="libraryID" use="required" type="xs:string"/>
+    <xs:attribute name="location" type="xs:string"/>
+  </xs:complexType>
+</xs:element>
+
+</xs:schema>
